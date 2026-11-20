@@ -35,6 +35,9 @@ Digital Reign Enterprises' fork of Meshtastic firmware. Upstream's own agent not
 `dre-comm-heltec-v3`, `dre-comm-heltec-v4` (untested on hardware), `dre-comm-heltec-wireless-tracker`,
 `dre-comm-heltec-wireless-tracker-v2`, `dre-comm-heltec-wsl-v3`, `dre-comm-heltec-wireless-stick-v3`,
 `dre-comm-t-deck`, `dre-comm-t-deck-tft`.
+DRE's own hardware (KiCad project `Documents\KiCad\DRE Designs\DRE  Hardware\DRE-Comm_Node_V1`, untested on
+hardware): `dre-comm-node-lp` (RAK4630, extends `env:rak4631`; builds on Windows) and `dre-comm-node-wifi`
+(ESP32-S3 + SX1262 + GC1109, extends `heltec_v4_base`, no screen; build it in Docker like the other V4 envs).
 
 On this Windows PC PlatformIO is in a venv at `C:\Users\Gamer\.platformio\penv` (Python 3.12):
 
@@ -48,6 +51,14 @@ Known: on Windows, `dre-comm-heltec-v4` and `dre-comm-heltec-wsl-v3` fail with
 `xtensa-esp32s3-elf-g++: error: CreateProcess: No such file or directory` (Windows command-line limit).
 Build those in Linux/CI or in Docker. Tested 2026-11-17: all three of v3, v4, wsl-v3 build in a
 `python:3.12-slim` container with `pip install platformio` and `pio run -e <env>`.
+The container needs **git** (Meshtastic's build script reads the version from it) and the mounted repo marked
+safe, and it **wipes `.pio/build`** (different project checksum), so copy Windows build outputs out first:
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -v "C:\Users\Gamer\Desktop\DRE\DRE-Comm\DRE-Comm-firmware:/fw" \
+  -v dre-pio-cache:/root/.platformio -w /fw python:3.12-slim sh -c "apt-get update -qq && apt-get install -y -qq git \
+  && git config --global --add safe.directory /fw && pip install -q platformio; pio run -e dre-comm-node-wifi"
+```
 
 ## Important behaviour
 
@@ -85,3 +96,9 @@ Checks that must pass on a PR: DRE-Comm Firmware (build), Pull Request (Trunk Ch
   runs on `dre-stable` pushes and PRs into it.
 - 2026-11-18: PR #4 merged into `dre-stable` (CI green, 14:42 UTC). Reviewed all earlier CI failure emails
   (labels, trunk fmt, PlatformIO on `develop`); all were fixed at the source. Added "Before you open a PR".
+- 2026-11-20: Added envs `dre-comm-node-lp` (variants/nrf52840/dre_comm_node_lp, extends rak4631) and
+  `dre-comm-node-wifi` (variants/esp32s3/dre_comm_node_wifi, extends heltec_v4_base, HAS_SCREEN=0) for DRE's own
+  DRE-Comm Node V1 boards. Both build (LP on Windows 1.5-3.5 min, WiFi in Docker ~43 min cold); both binaries
+  contain the DRE MQTT root. Copies in the KiCad project's `firmware\builds` (on `dre-stable`,
+  owner's choice of branch); not added to the CI workflow yet. Untested on hardware. Committed locally on
+  `dre-stable` the same day (owner's OK), not pushed.
