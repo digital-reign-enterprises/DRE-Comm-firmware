@@ -101,4 +101,6 @@ Checks that must pass on a PR: DRE-Comm Firmware (build), Pull Request (Trunk Ch
   DRE-Comm Node V1 boards. Both build (LP on Windows 1.5-3.5 min, WiFi in Docker ~43 min cold); both binaries
   contain the DRE MQTT root. Copies in the KiCad project's `firmware\builds` (on `dre-stable`,
   owner's choice of branch); not added to the CI workflow yet. Untested on hardware. Committed locally on
-  `dre-stable` the same day (owner's OK), not pushed.
+  `dre-stable` the same day (owner's OK).
+- 2026-12-07: pushed the 3 commits (`57730389c`, `f2f3ffbcf`, `24ee2af53`) to origin `dre-stable` (owner asked).
+  The Node V1 envs are still not in the CI workflow and untested on hardware.
