@@ -33,9 +33,10 @@ Digital Reign Enterprises' fork of Meshtastic firmware. Upstream's own agent not
 
 - GitHub: https://github.com/digital-reign-enterprises/DRE-Comm-firmware (public fork of meshtastic/firmware).
 - Default branch: `dre-stable` = Meshtastic **v2.7.26.54e0d8d** (stable, "Latest" on GitHub) + DRE commits.
-- Old branches `develop`, `dre-comm-branding`, `dre-comm-more-boards`, `dre-comm-wireless-stick-v3` are the
-  earlier work on the 2.8 **alpha** (abandoned: alpha nodes couldn't talk to LongFast). Kept until the owner
-  decides to delete them.
+- Old branches `develop`, `dre-comm-branding`, `dre-comm-more-boards`, `dre-comm-wireless-stick-v3` were the
+  earlier work on the 2.8 **alpha** (abandoned: alpha nodes couldn't talk to LongFast). **Deleted from GitHub on
+  2026-12-08** (owner's decision). Backup: git bundle `Desktop\DRE\DRE-Commackups\dre-comm-alpha-branches-2026-12-08.bundle`
+  on the office PC (branches `alpha-backup/*`; restore with `git fetch <bundle> 'refs/heads/alpha-backup/*:refs/heads/*'`).
 - Local clone: `C:\Users\Gamer\Desktop\DRE\DRE-Comm\DRE-Comm-firmware`. Remotes: `origin` (DRE), `upstream` (Meshtastic).
 - Broker side: `C:\Users\Gamer\Desktop\DRE\dre-mqtt` GitHub `digital-reign-enterprises/dre-mqtt` (private; not deployed).
 - Plan: `ROADMAP.md`. Upstream sync steps: `dre/SYNC.md`.
